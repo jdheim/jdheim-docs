@@ -67,7 +67,7 @@ Given the following configuration file named `toolfetch.yaml`:
 destination: "/opt"
 tools:
   - id: "toolfetch"
-    url: "https://github.com/jdheim/toolfetch/releases/download/v0.0.7/toolfetch-0.0.7-linux-amd64.tar.gz"
+    url: "https://github.com/jdheim/toolfetch/releases/download/v0.1.0/toolfetch-0.1.0-linux-amd64.tar.gz"
 ```
 
 When you invoke the command: `toolfetch install`, the latest version of the tool will be installed like this:
@@ -82,6 +82,16 @@ When you invoke the command: `toolfetch install`, the latest version of the tool
     The configuration file is autodetected as `toolfetch.yaml` or `toolfetch.yml` in the current directory.
     You can customize the configuration path with `-c` or `--config`, for example: `toolfetch install --config "path/to/config.yaml"`.
 
+Install selected tools by their YAML IDs, or skip tools and install all others:
+
+```shell
+toolfetch install --only firefox --only toolfetch
+toolfetch install --skip firefox
+```
+
+Both options are repeatable and mutually exclusive. IDs are case-sensitive and must exist in the configuration. Tools are installed in YAML order -
+repeated IDs are ignored. Without either option, all tools are installed.
+
 ---
 
 You can use optional placeholder: `${version}` in `url` which will be replaced with `version` value at runtime:
@@ -90,7 +100,7 @@ You can use optional placeholder: `${version}` in `url` which will be replaced w
 destination: "/opt"
 tools:
   - id: "toolfetch"
-    version: "0.0.7"
+    version: "0.1.0"
     url: "https://github.com/jdheim/toolfetch/releases/download/v${version}/toolfetch-${version}-linux-amd64.tar.gz"
   - id: "intellij-idea"
     version: "2026.2.3"
@@ -113,7 +123,7 @@ You can optionally define a `destination` key for a specific tool to install it 
 destination: "/opt"
 tools:
   - id: "toolfetch"
-    version: "0.0.7"
+    version: "0.1.0"
     url: "https://github.com/jdheim/toolfetch/releases/download/v${version}/toolfetch-${version}-linux-amd64.tar.gz"
     destination: "best-tools" # or absolute path: "/opt/best-tools"
   - id: "intellij-idea"
@@ -140,10 +150,10 @@ You can optionally define a `checksums` key for a specific tool to verify the do
 destination: "/opt"
 tools:
   - id: "toolfetch"
-    version: "0.0.7"
+    version: "0.1.0"
     url: "https://github.com/jdheim/toolfetch/releases/download/v${version}/toolfetch-${version}-linux-amd64.tar.gz"
     checksums:
-      sha256: "b505e3f905c9440f7719bf7b97e8e42f1d2dadc864223add1a759885c2935281"
+      sha256: "f61a13cefc303a97dfc8c2f0faf2913820130d803e50028941f030caa4208cc0"
   - id: "intellij-idea"
     version: "2026.2.3"
     url: "https://download.jetbrains.com/idea/idea-${version}.tar.gz"
@@ -175,7 +185,7 @@ Example:
 destination: "$HOME/tools"
 tools:
   - id: "toolfetch"
-    version: "0.0.7"
+    version: "0.1.0"
     url: "https://github.com/jdheim/toolfetch/releases/download/v${version}/toolfetch-${version}-linux-amd64.tar.gz"
     destination: "${DEV_HOME}/best-tools"
   - id: "intellij-idea"
@@ -196,7 +206,7 @@ http:
   requestTimeout: 300 # HTTP request timeout in seconds. Default: 900 seconds (15 minutes)
 tools:
   - id: "toolfetch"
-    version: "0.0.7"
+    version: "0.1.0"
     url: "https://github.com/jdheim/toolfetch/releases/download/v${version}/toolfetch-${version}-linux-amd64.tar.gz"
 ```
 
@@ -214,7 +224,7 @@ http:
       # If the TrustStore is password-protected, specify the password using the TOOLFETCH_HTTP_SSL_TRUSTSTORE_PASSWORD environment variable
 tools:
   - id: "toolfetch"
-    version: "0.0.7"
+    version: "0.1.0"
     url: "https://github.com/jdheim/toolfetch/releases/download/v${version}/toolfetch-${version}-linux-amd64.tar.gz"
 ```
 
