@@ -278,7 +278,17 @@ and Compression Formats:
 
 ## Troubleshooting
 
-ToolFetch stores log messages, including `DEBUG` messages, and exception stack traces in `.toolfetch/toolfetch.log` under the user's home directory.
+ToolFetch stores log messages, including `DEBUG` messages, and exception stack traces in `.toolfetch/toolfetch.log` in your home directory.
+If ToolFetch does not know your home directory or cannot write the log file there, it shows a warning and runs without a log file.
+
+Use `--log-dir` to write `toolfetch.log` to another folder, for example:
+
+```shell
+toolfetch install --log-dir "path/to/logs"
+```
+
+A missing folder is created, and only you can access it. An existing folder must belong to you, and no other user may be able to write to it.
+Choose a location you trust: ToolFetch does not check the parent folders.
 
 The log file is overwritten on each run. Console output includes messages at `INFO` level and above. `DEBUG` level messages are available in the log
 file for troubleshooting.

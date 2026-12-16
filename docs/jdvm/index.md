@@ -16,7 +16,7 @@ title: JDVM
 
 The **JDVM** is a **powerful development environment** designed specifically **for Java Developers working on Windows**
 or **Linux**. This Virtual Machine is based on [Ubuntu](https://hub.docker.com/_/ubuntu), providing a familiar Linux
-environment that integrates seamlessly with Windows through Docker Desktop or Linux through Docker Engine.
+environment that integrates seamlessly with Windows through Docker Desktop (on WSL) or Linux through Docker Engine.
 
 The main advantage of the JDVM is its **time-saving** nature. Developers no longer need to spend valuable time manually
 setting up their development environment or installing the necessary tools. Everything you need - such as OpenJDK (via

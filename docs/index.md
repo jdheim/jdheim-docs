@@ -14,7 +14,7 @@ Less setup. Less repetition. More time to create.
 
 -   ### JDVM
 
-    Virtual Machine for Java Developers, powered by Docker, available on Windows and Linux.
+    Ubuntu-based Virtual Machine for Java Developers, powered by Docker, for Windows and Linux.
 
     [Learn more :octicons-arrow-right-16:](/jdvm/)
 
